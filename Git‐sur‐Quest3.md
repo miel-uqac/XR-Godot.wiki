@@ -1,4 +1,4 @@
-#Résumé 
+# Résumé 
 Nous pouvons souhaiter utiliser git sur un casque méta quest 3. Comme nous n'avons pas trouvé d'outil capable de le faire simplement sur le store de méta nous allons devoir suivre une démarche un peu plus tortueuse.
 Dans un premier temps nous allons installer mobile VR station pour nous permettre d'installer des application android à l'aide de leurs APK
 Cela nous permettra d'installer un terminal sur lequel lancer nos commandes et installer git.
