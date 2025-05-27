@@ -1,6 +1,13 @@
+# Filmer depuis le casque
+- Aller dans l'application caméra
+- Enregistrer une vidéo
+
+
+# Filmer depuis un ordinateur
+
 Au préalable il faut avoir télécharger l'application [Meta Quest Link](https://www.meta.com/fr-ca/help/quest/1517439565442928/?srsltid=AfmBOoobo4HP3NfMCo2eCLu_pSwVxW6nf0QlLn9111zwHMd6fb8ON_hP) sur l'ordinateur
 
-# Connexion à l'ordinateur
+## Connexion à l'ordinateur
 
 Dans le casque Meta Quest faire afficher le menu avec le bouton "Logo Meta".
 ![image](https://github.com/user-attachments/assets/dc7e886a-9a86-403d-96aa-469a5fb0863c)
