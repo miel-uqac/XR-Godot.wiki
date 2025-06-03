@@ -12,12 +12,18 @@ Dans le plugin de log, un bouton est présent permettant d'activer ou non l'affi
 
 Ici le format qu'on utilise est le suivant : 
 
-
+```
+print("[" + timestamp + "]" + "[" + _class_name + "] " + signal_name + " : " + node.name + " : " + get_node_name(node))
+[00:01.87][BaseButton] pressed : @Button@7938 : Clear Output
+```
 
 ## CSV
 
 Le standard actuel du format CSV est défini dans la [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180)
-
+```
+log_to_file(timestamp + "," + _class_name + "," + signal_name + "," + node.name + "," + get_node_name(node))
+00:02.19,BaseButton,pressed,@Button@7938,Clear Output
+```
 
 
 ## JSON
@@ -29,6 +35,53 @@ Dans le plugin de log nous pouvons choisir quels signaux afficher ou non. Comme 
 
 # Autres formats
 
+### XML
+
+Le XML (eXtensible Markup Language) est un format hiérarchique souvent utilisé pour représenter des données structurées.
+
+**Exemple :**
+
+```xml
+<log>
+  <entry>
+    <timestamp>00:01.42</timestamp>
+    <class>Button</class>
+    <signal>pressed</signal>
+    <node>PlayButton</node>
+  </entry>
+</log>
+```
+---
+
+### Syslog
+
+Le format syslog est un standard utilisé dans les systèmes Unix/Linux pour l'envoi de messages de log système.  
+Le format typique contient une priorité, un timestamp, un nom de programme et le message.
+
+**Exemple :**
+
+```
+<134>May 15 12:34:56 godot[1234]: [Button] pressed : PlayButton
+```
+
+Ce format est rarement utilisé dans un contexte de jeu ou d'éditeur, mais peut être utile pour des outils de bas niveau ou d'intégration serveur.
+
+---
+
+### CLF (Common Log Format)
+
+Le Common Log Format est un format utilisé principalement pour les fichiers de log des serveurs web (comme Apache ou Nginx).  
+Il suit une structure rigide adaptée à l’analyse automatique.
+
+**Exemple :**
+
+```
+127.0.0.1 - - [15/May/2025:12:34:56 +0000] "SIGNAL Button pressed" 200 -
+```
+
+Ce format est très spécifique au domaine web, mais il montre comment certains environnements standardisent leurs logs.
+
+---
 
 
 
