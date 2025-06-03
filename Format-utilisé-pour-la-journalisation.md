@@ -20,11 +20,23 @@ print("[" + timestamp + "]" + "[" + _class_name + "] " + signal_name + " : " + n
 ## CSV
 
 Le standard actuel du format CSV est défini dans la [RFC 4180](https://www.rfc-editor.org/rfc/rfc4180)
+
+Le code :
 ```
 log_to_file(timestamp + "," + _class_name + "," + signal_name + "," + node.name + "," + get_node_name(node))
+```
+permet d'obtenir en sortie :
+```
 00:02.19,BaseButton,pressed,@Button@7938,Clear Output
 ```
 
+On ajoute alors en première ligne du CSV : 
+```
+Timestamp,ClassName,Signal,NodeName,NodeTag
+```
+
+
+Pour pouvoir étudier simplement les logs à l'aide d'Excel par exemple, on utilisare le format CSV pour les logs que nous écrivons dans un fichier.
 
 ## JSON
 
@@ -32,12 +44,12 @@ Le standard actuel du format JSON est défini dans la [RFC 8259](https://www.rfc
 
 Dans le plugin de log nous pouvons choisir quels signaux afficher ou non. Comme le panneaux de log est créé dynamiquement lors du lancement de Godot, la liste des signaux que nous choisissions d'afficher est réinitialisée à chaque fois. Pour éviter d'avoir à re-rentrer la liste, elle est stockées dans un fichier `config.json`. C'est un format facilement lisible en Godot car des fonctions sont déjà présente pour récupérer son contenu.
 
-
 # Autres formats
 
 ### XML
 
 Le XML (eXtensible Markup Language) est un format hiérarchique souvent utilisé pour représenter des données structurées.
+Ici on veut pouvoir étudier nos logs avec Excel par exemple donc ce format n'est pas vraiment adapté à notre situation.
 
 **Exemple :**
 
@@ -61,7 +73,7 @@ Le format typique contient une priorité, un timestamp, un nom de programme et l
 **Exemple :**
 
 ```
-<134>May 15 12:34:56 godot[1234]: [Button] pressed : PlayButton
+<134>May 15 12:34:56 godot[1234]: [Button] pressed : Clear Output
 ```
 
 Ce format est rarement utilisé dans un contexte de jeu ou d'éditeur, mais peut être utile pour des outils de bas niveau ou d'intégration serveur.
@@ -80,10 +92,6 @@ Il suit une structure rigide adaptée à l’analyse automatique.
 ```
 
 Ce format est très spécifique au domaine web, mais il montre comment certains environnements standardisent leurs logs.
-
----
-
-
 
 
 
