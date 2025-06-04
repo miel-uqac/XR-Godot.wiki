@@ -21,3 +21,4 @@ Questionnaire pour mesurer l'utilisabilité, comprenant 10 questions (environ 2 
 Questionnaire pour mesurer l'expérience utilisateur, comprenant 28 questions (environ 5 minutes).
 
 ## Personnalisé
+Un questionnaire personnalisé pour connaitre leur préférence entre les deux conditions et pour collecter des données qualitatives (commentaires sur leur choix et sur l'expérimentation elle-même), démographiques (age, genre) et d'expérience (avec les moteurs de jeu et l'informatique spatiale).
