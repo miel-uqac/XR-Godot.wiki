@@ -15,10 +15,16 @@ Trois questionnaires provenant d'outils standardisés, à administrer dans l'ord
 
 ### NASA-TLX
 Questionnaire pour mesurer la charge de travail, comprenant 6 questions (environ 3 minutes).
+[Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_NASA-TLX.docx)
+
 ### SUS (System Usability Scale)
 Questionnaire pour mesurer l'utilisabilité, comprenant 10 questions (environ 2 minutes).
+[Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_SUS.docx)
+
 ### AttrakDiff
 Questionnaire pour mesurer l'expérience utilisateur, comprenant 28 questions (environ 5 minutes).
+[Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_AttrakDiff.docx)
 
 ## Personnalisé
-Un questionnaire personnalisé pour connaitre leur préférence entre les deux conditions et pour collecter des données qualitatives (commentaires sur leur choix et sur l'expérimentation elle-même), démographiques (age, genre) et d'expérience (avec les moteurs de jeu et l'informatique spatiale).
+Un questionnaire personnalisé pour connaitre leur préférence entre les deux conditions et pour collecter des données qualitatives (commentaires sur leur choix et sur l'expérimentation elle-même), démographiques (age, genre) et d'expérience (avec les moteurs de jeu et l'informatique spatiale). 
+[Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_Personnalis%C3%A9.docx)
