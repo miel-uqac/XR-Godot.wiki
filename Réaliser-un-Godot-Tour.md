@@ -50,6 +50,8 @@ Supprimer le deuxième bloc _sub\_ressource_ étant donné que nous faisons votr
 
 La majorité du code de votre tutoriel sera contenu dans le script dont le chemin est ecrit dans la variable tour_path que vous venez de définir dans la ressource de l'étape précédente. Ce script devra hériter du script de tour de base défini dans l'addon ```extends "res://addons/godot_tours/tour.gd"```
 
+##Créer des bulles de dialogue
+
 Vous êtes libre de changer les ressources et les aspects des éléments utiliser pour afficher les bulle de dialogue,mais dans ce tutoriel nous allons garder les liens vers les ressources fournient par Godot Tour. Comme nous allons régulièrement les réutiliser nous conseillons de les stocker dans des variables chez nous notre script débute donc de la manière suivante en réferençant quelques variables utiles et récupérant les éléments graphiques dont nous allons avoir besoin dans la suite.
 ```
 extends "res://addons/godot_tours/tour.gd"
@@ -67,5 +69,20 @@ const LEVEL_CENTER_AT := Vector2(960, 540)
 const POPUP_WINDOW_POSITION := Vector2i(150, 150)
 # We limit the size of popup windows
 const POPUP_WINDOW_MAX_SIZE := Vector2i(860, 720)
+
+const ICONS_MAP = {
+	node_position_unselected = "res://assets/icon_editor_position_unselected.svg",
+	node_position_selected = "res://assets/icon_editor_position_selected.svg",
+	script_signal_connected = "res://assets/icon_script_signal_connected.svg",
+	script = "res://assets/icon_script.svg",
+	script_indent = "res://assets/icon_script_indent.svg",
+	zoom_in = "res://assets/icon_zoom_in.svg",
+	zoom_out = "res://assets/icon_zoom_out.svg",
+	open_in_editor = "res://assets/icon_open_in_editor.svg",
+	node_signal_connected = "res://assets/icon_signal_scene_dock.svg",
+}
+var scene_main := "res://main.tscn"
 ```
+
+Pour executer le code correctement nous allors l'appeler en surchargeant la fonction _build() définie dans tour.gd, nous avons choisi de conserver le début du code utilisé par GD Tour même si il ne semble a priori pas strictement nécessaire pour éviter de possibles complications futures.  
 
