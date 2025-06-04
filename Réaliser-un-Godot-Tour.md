@@ -45,3 +45,27 @@ tours = [SubResource("Resource_vrl3d"), SubResource("Resource_7h6kp")]
 ```
 
 Supprimer le deuxième bloc _sub\_ressource_ étant donné que nous faisons votre premier guide. Remplacez le _title_ par le nom que vous voulez donner à votre guide et voilà, la fenêtre contient uniquement votre guide.
+
+#Concevoir un tutoriel
+
+La majorité du code de votre tutoriel sera contenu dans le script dont le chemin est ecrit dans la variable tour_path que vous venez de définir dans la ressource de l'étape précédente. Ce script devra hériter du script de tour de base défini dans l'addon ```extends "res://addons/godot_tours/tour.gd"```
+
+Vous êtes libre de changer les ressources et les aspects des éléments utiliser pour afficher les bulle de dialogue,mais dans ce tutoriel nous allons garder les liens vers les ressources fournient par Godot Tour. Comme nous allons régulièrement les réutiliser nous conseillons de les stocker dans des variables chez nous notre script débute donc de la manière suivante en réferençant quelques variables utiles et récupérant les éléments graphiques dont nous allons avoir besoin dans la suite.
+```
+extends "res://addons/godot_tours/tour.gd"
+
+const Gobot := preload("res://addons/godot_tours/bubble/gobot/gobot.gd")
+
+const TEXTURE_BUBBLE_BACKGROUND := preload("res://assets/bubble-background.png")
+const TEXTURE_GDQUEST_LOGO := preload("res://assets/gdquest-logo.svg")
+
+const CREDITS_FOOTER_GDQUEST := "[center]Godot Interactive Tours · Made by [url=https://www.gdquest.com/][b]GDQuest[/b][/url] · [url=https://github.com/GDQuest][b]Github page[/b][/url][/center]"
+
+const LEVEL_RECT := Rect2(Vector2.ZERO, Vector2(1920, 1080))
+const LEVEL_CENTER_AT := Vector2(960, 540)
+
+const POPUP_WINDOW_POSITION := Vector2i(150, 150)
+# We limit the size of popup windows
+const POPUP_WINDOW_MAX_SIZE := Vector2i(860, 720)
+```
+
