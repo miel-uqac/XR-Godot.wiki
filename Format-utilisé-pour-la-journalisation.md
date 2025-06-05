@@ -23,11 +23,11 @@ Le standard actuel du format CSV est défini dans la [RFC 4180](https://www.rfc-
 
 Le code :
 ```
-log_to_file(timestamp + "," + _class_name + "," + signal_name + "," + node.name + "," + get_node_name(node))
+log_to_file(timestamp + ";" + _class_name + ";" + signal_name + ";" + node.name + ";" + get_node_name(node))
 ```
 permet d'obtenir en sortie :
 ```
-00:02.19,BaseButton,pressed,@Button@7938,Clear Output
+00:02.19;BaseButton;pressed;@Button@7938;Clear Output
 ```
 
 On ajoute alors en première ligne du CSV : 
