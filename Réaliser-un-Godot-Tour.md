@@ -145,7 +145,7 @@ bubble_add_task(
 
 Si vous voulez ajouter plusieurs taches à une seule bulle il vous suffi d'appeler plusieurs fois bubble_add_task
 
-#### Mettre en surbrillance des éléments
+### Mettre en surbrillance des éléments
 Si nous voulons mettre en avant des éléments dans l'éditeur de nombreuses fonction sont disponibles et sont commentées entre les lignes 1055-1228.
 Dans la conception de notre tutoriel les fonctions qui nous ont été le plus utiles ont été :
 ```
@@ -160,11 +160,29 @@ Si nous voulons mettre en avant du code nous avons là une option avec la foncti
 
 Il est a noté que comme dans le cas des taches si on veut mettre en surbrillance différentes parties de code on peut appeler plusieurs fois cette fonction, attention cependant, si pendant le tutoriel le sujet saute des ligne, les mauvaises lignes seront en surbrillance.
 
-#### Changer de fenêtre dans l'éditeur
+### Changer de fenêtre dans l'éditeur
 Il se peut que votre tutoriel veillent alterner entre du code, une scène 2D et une scène 3D. Pour changer la fenêtre active de l'éditeur des fonctions simples sont définies :
 ```
 func context_set_2d() -> void
 func context_set_3d() ->void
 func context_set_script() ->void
 func context_set_game() ->void
+```
+### Ajouter des animations de souris
+On peut aussi ajouter des animation avec un curseur pour montrer où appuyer ou comment déplacer la souris. Les fonction pour l'animation d'un curseur sont présentes entre les lignes 1230 et 1360 de tour.gd
+
+Nous avons majoritairement utilisé les fonctions  : 
+```
+func mouse_move_by_position(from: Vector2, to: Vector2) -> void #Pour déplacer la souris entre deux points, si l'on veut pointer un objet on peut récupérer son attribut .global_position 
+```
+et 
+```
+func mouse_click(loops := 1) -> void #qui anime un nombre de clique égal à l'argument loop
+```
+Nous avons aussi du utiliser la fonction "mouse_move_by_callable" qui permet d'effectuer le déplacement pas des position calculées à l'execution. C'est par exemple le cas de ce déplacement dont nous avions besoin pour aller d'un de la scène à un autre :
+```
+mouse_move_by_callable(
+	get_tree_item_center_by_path.bind(interface.scene_tree, ("Circuit")),
+	get_tree_item_center_by_path.bind(interface.scene_tree, ("Circuit/Bille")),
+)
 ```
