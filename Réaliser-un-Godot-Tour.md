@@ -46,11 +46,13 @@ tours = [SubResource("Resource_vrl3d"), SubResource("Resource_7h6kp")]
 
 Supprimer le deuxième bloc _sub\_ressource_ étant donné que nous faisons votre premier guide. Remplacez le _title_ par le nom que vous voulez donner à votre guide et voilà, la fenêtre contient uniquement votre guide.
 
-#Concevoir un tutoriel
+# Concevoir un tutoriel
 
 La majorité du code de votre tutoriel sera contenu dans le script dont le chemin est ecrit dans la variable tour_path que vous venez de définir dans la ressource de l'étape précédente. Ce script devra hériter du script de tour de base défini dans l'addon ```extends "res://addons/godot_tours/tour.gd"```
 
-##Créer des bulles de dialogue
+## Créer des bulles de dialogue
+
+###Configuration préalable
 
 Vous êtes libre de changer les ressources et les aspects des éléments utiliser pour afficher les bulle de dialogue,mais dans ce tutoriel nous allons garder les liens vers les ressources fournient par Godot Tour. Comme nous allons régulièrement les réutiliser nous conseillons de les stocker dans des variables chez nous notre script débute donc de la manière suivante en réferençant quelques variables utiles et récupérant les éléments graphiques dont nous allons avoir besoin dans la suite.
 ```
@@ -84,5 +86,20 @@ const ICONS_MAP = {
 var scene_main := "res://main.tscn"
 ```
 
-Pour executer le code correctement nous allors l'appeler en surchargeant la fonction _build() définie dans tour.gd, nous avons choisi de conserver le début du code utilisé par GD Tour même si il ne semble a priori pas strictement nécessaire pour éviter de possibles complications futures.  
+### Créer une bulle 
+
+Le code pour créer une bulle basique est le suivant
+```
+bubble_move_and_anchor(interface.canvas_item_editor, Bubble.At.CENTER) Précise la place de la bulle dans l'éditeur
+	bubble_set_avatar_at(Bubble.AvatarAt.CENTER) #précise la place de l'avatar
+	bubble_set_title(gtr("Ajoutons une bille")) #Titre de la bulle
+	bubble_add_text(
+		["Nous allons maintenant ajouter une bille au jeu.",]
+	) # Permet d'ajouter plusieurs lignes de code. Avant chaque élément de l'Array
+	complete_step() #Cet fonction permet de retirer la bulle quand l'étape est terminée
+```
+
+
+
+Pour executer le code correctement nous allors l'appeler en surchargeant la fonction _build() définie dans tour.gd. On pourrait mettre le code des différentes étapes directement dedans mais pour mieux l'organiser et pouvoir commenter les étapes précédentes facilement pour ne pas avoir a refaire le tutoriel a chaque test des nouvelles bulles, nous allons déclarer des fonction contenenta
 
