@@ -145,12 +145,25 @@ bubble_add_task(
 
 Si vous voulez ajouter plusieurs taches à une seule bulle il vous suffi d'appeler plusieurs fois bubble_add_task
 
+###Obtenir la référence d'un noeud de l'éditeur et informations préalables
+Une information qui est importante pour comprendre les fonctions qui seront utilisées dans les prochaines parties est le fait que les interface de l'éditeur godot sont construient de la même manière qu'une scène. Certains de ces noeud sont des éléments instaciable de godotscript comme les boutons, les panneaux et les conteneurs composant les interfaces graphiques. D'autres (une minorité) non car définis en c++ et donc ne pouvant être instanciés dela même manière. 
+Pour accéder à ces noeuds de l'éditeur nous allons utiliser la variable "interface" définit dans "tour.gd".
+Cette variable est de type EditorInterfaceAccess est definie dans le script "editor_interface_access.gd" dans le dossier du plugin.
+C'est dans ce script son définies de nombreuses variables contenant des référence vers les noeuds de l'éditeur. Comme par exemple "spacial_editor" qui permet d'obtenir la référence de la fenetre de visualisation de scène en 3D ou "inspector_dock" qui permet d'obtenir la référencec de la fenêtre de l'inspecteur.
+
+De nombreux noeuds sont présent dedans, cependant pas tous. Par exemple pour ajouter mettre en surbrillance le bouton "Instancier une scène enfant" nous avons dû l'ajouter. 
+
+Pour ajouter une variable contenant la référence n'étant pas déjà dans "editor_interface_access.gd", il faut tout d'abord déclarer la variables comme sont déclarées les autres. Pour l'initialisation il faut pouvoir obtenir la référence à partir d'autres noeuds, nous conseillons d'utiliser le plugin qui est disponible sur ce projet pour voir l'arborescence de l'éditeur. Une fois le chemin connu on peut obtenir la référence à partir des noeuds plus facilement acessible en faisant des "get_child(...)"
+
+Pour plus de propreté il faudrait ajouter le bouton dans l'appel de la fonction check_button_icons dans "editor_interface_access.gd" mais cela n'est pas obligatoire. Élément important à noter pour que les changements prennent effet (pour que la référence soit valide) il faut recharger le projet soit avec Projet>Recharger le projet actuelle soit en fermant et rouvrant l'éditeur 
+
+
 ### Mettre en surbrillance des éléments
 Si nous voulons mettre en avant des éléments dans l'éditeur de nombreuses fonction sont disponibles et sont commentées entre les lignes 1055-1228.
 Dans la conception de notre tutoriel les fonctions qui nous ont été le plus utiles ont été :
 ```
 # Seul le premier  argument de ces fonctions est obligatoire. L'attribut play flash peut être interressant si on veut faire clignoter l'élément pour le rendre encore plus visible
-func highlight_controls(controls: Array[Control], play_flash := false) -> void #La fonction prend en compte une liste de noeuds de controle de l'éditeur dans les prochaines parties nous verrons comment les obtenirs
+func highlight_controls(controls: Array[Control], play_flash := false) -> void #La fonction prend en compte une liste de noeuds de controle de l'éditeur que nous avons vu dans la partie précédente.
 func highlight_scene_nodes_by_name(names: Array[String], button_index := -1, do_center := true, play_flash := true) -> void #Prends la liste des noms des noeuds dans la scène, en cas de doublons il est plus recommendé de fonctionné par chemin
 func highlight_scene_nodes_by_path(paths: Array[String], button_index := -1, do_center := true, play_flash := true) -> void # Prends la liste des chemins des noeuds dans la scène
 
