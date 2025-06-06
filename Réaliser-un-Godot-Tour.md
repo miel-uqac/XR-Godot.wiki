@@ -52,7 +52,7 @@ La majorité du code de votre tutoriel sera contenu dans le script dont le chemi
 
 ## Créer des bulles de dialogue
 
-###Configuration préalable
+### Configuration préalable
 
 Vous êtes libre de changer les ressources et les aspects des éléments utiliser pour afficher les bulle de dialogue,mais dans ce tutoriel nous allons garder les liens vers les ressources fournient par Godot Tour. Comme nous allons régulièrement les réutiliser nous conseillons de les stocker dans des variables chez nous notre script débute donc de la manière suivante en réferençant quelques variables utiles et récupérant les éléments graphiques dont nous allons avoir besoin dans la suite.
 ```
