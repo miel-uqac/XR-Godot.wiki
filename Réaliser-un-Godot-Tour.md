@@ -88,18 +88,64 @@ var scene_main := "res://main.tscn"
 
 ### Créer une bulle 
 
-Le code pour créer une bulle basique est le suivant
+#### La plus basique des bulles
+
+Le code pour créer une bulle basique est le suivant, il se met dans le une fonction _build() surchargeant celle définie dans tour.gd. Le code des bulles est mis les unes à la suite des autres séparée pas des fonction "complete_step()"
+
 ```
 bubble_move_and_anchor(interface.canvas_item_editor, Bubble.At.CENTER) Précise la place de la bulle dans l'éditeur
 	bubble_set_avatar_at(Bubble.AvatarAt.CENTER) #précise la place de l'avatar
-	bubble_set_title(gtr("Ajoutons une bille")) #Titre de la bulle
+	bubble_set_title("Ajoutons une bille") #Titre de la bulle
 	bubble_add_text(
 		["Nous allons maintenant ajouter une bille au jeu.",]
 	) # Permet d'ajouter plusieurs lignes de code. Avant chaque élément de l'Array
 	complete_step() #Cet fonction permet de retirer la bulle quand l'étape est terminée
 ```
+Pour trouver les autres positions possible de la bulle par exemple ne pas hésitez à faire de CTRL+ CLick pour se balader dans le code source ou laisser l'autocomplétion de l'éditeur porposer les différentes valeurs possibles.
+
+Pour ajouter l'étape suivante il su
 
 
+##### Ajouter une tache en cheklist
+Pour ajouter une tache a completer pour avancer dans le tutoriel la solution la plus simple consiste à utiliser une des fonction définites dans tour.gd ne nécessitant que une reference et une description par exemple :
+```
+func bubble_add_task_press_button(button: Button, description := "") -> void:
+func bubble_add_task_toggle_button(button: Button, is_toggled := true, description := "") -> void:
+func bubble_add_task_select_nodes_by_path(node_paths: Array[String], description_override := "") -> void:
 
-Pour executer le code correctement nous allors l'appeler en surchargeant la fonction _build() définie dans tour.gd. On pourrait mettre le code des différentes étapes directement dedans mais pour mieux l'organiser et pouvoir commenter les étapes précédentes facilement pour ne pas avoir a refaire le tutoriel a chaque test des nouvelles bulles, nous allons déclarer des fonction contenenta
+```
+Ces fonctions sont décrites en définies et commentées en détail entre les lignes 600 et 900 de tour.gd
+
+Vous voulez faire une tache spécifique et aucune des fonctions évoquées précédemment ne correspond, pas de problèmes il suffi d'utiliser la fonction "bubble_add_task".
+
+Cette fonction définit elle aussi dant "tour.gd" prend 4 paramêtres dont un optionnel
+- un String pour le nom de la tache
+- Un entier pour la valeur d'avancement à obtenir pour valider la tache
+- Une fonction (le type exact est Callable) qui renvoir un entier correspondant a la valeur d'avancement 
+- (optionnelle) Une fonction s'executant en cas d'erreur dans la tache
+
+En exemple voici une tache dans laquel nous vérifions que la CollisionShape3D possédait bien la collisionShape adaptée.
+
+```
+bubble_add_task(
+		("Ajouter une SphereShape3D."),
+		1,
+		func task_open_start_scene(task: Task) -> int:
+			var scene_root: Node = EditorInterface.get_edited_scene_root()
+			var collisionShape : CollisionShape3D = scene_root.get_child(0)
+			if collisionShape == null:
+				return 0
+			if (collisionShape.shape is SphereShape3D) : 
+				return 1
+			if (collisionShape.shape is CapsuleShape3D):
+				return 1
+			return 0 
+	)
+```
+
+Si vous voulez ajouter plusieurs taches à une seule bulle il vous suffi d'appeler plusieurs fois bubble_add_task
+
+####
+
+
 
