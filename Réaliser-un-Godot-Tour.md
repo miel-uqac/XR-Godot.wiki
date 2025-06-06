@@ -160,3 +160,11 @@ Si nous voulons mettre en avant du code nous avons là une option avec la foncti
 
 Il est a noté que comme dans le cas des taches si on veut mettre en surbrillance différentes parties de code on peut appeler plusieurs fois cette fonction, attention cependant, si pendant le tutoriel le sujet saute des ligne, les mauvaises lignes seront en surbrillance.
 
+#### Changer de fenêtre dans l'éditeur
+Il se peut que votre tutoriel veillent alterner entre du code, une scène 2D et une scène 3D. Pour changer la fenêtre active de l'éditeur des fonctions simples sont définies :
+```
+func context_set_2d() -> void
+func context_set_3d() ->void
+func context_set_script() ->void
+func context_set_game() ->void
+```
