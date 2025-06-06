@@ -149,7 +149,14 @@ Si vous voulez ajouter plusieurs taches à une seule bulle il vous suffi d'appel
 Si nous voulons mettre en avant des éléments dans l'éditeur de nombreuses fonction sont disponibles et sont commentées entre les lignes 1055-1228.
 Dans la conception de notre tutoriel les fonctions qui nous ont été le plus utiles ont été :
 ```
-highlight_controls
+# Seul le premier  argument de ces fonctions est obligatoire. L'attribut play flash peut être interressant si on veut faire clignoter l'élément pour le rendre encore plus visible
+func highlight_controls(controls: Array[Control], play_flash := false) -> void #La fonction prend en compte une liste de noeuds de controle de l'éditeur dans les prochaines parties nous verrons comment les obtenirs
+func highlight_scene_nodes_by_name(names: Array[String], button_index := -1, do_center := true, play_flash := true) -> void #Prends la liste des noms des noeuds dans la scène, en cas de doublons il est plus recommendé de fonctionné par chemin
+func highlight_scene_nodes_by_path(paths: Array[String], button_index := -1, do_center := true, play_flash := true) -> void # Prends la liste des chemins des noeuds dans la scène
 
 ```
+
+Si nous voulons mettre en avant du code nous avons là une option avec la fonction ```func highlight_code(start: int, end := 0, caret := 0, do_center := true, play_flash := false) -> void" qui prends en compte la ligne de début et de fin de surbrillance du code (toute deux inclusive).
+
+Il est a noté que comme dans le cas des taches si on veut mettre en surbrillance différentes parties de code on peut appeler plusieurs fois cette fonction, attention cependant, si pendant le tutoriel le sujet saute des ligne, les mauvaises lignes seront en surbrillance.
 
