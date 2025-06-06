@@ -145,7 +145,11 @@ bubble_add_task(
 
 Si vous voulez ajouter plusieurs taches à une seule bulle il vous suffi d'appeler plusieurs fois bubble_add_task
 
-####
+#### Mettre en surbrillance des éléments
+Si nous voulons mettre en avant des éléments dans l'éditeur de nombreuses fonction sont disponibles et sont commentées entre les lignes 1055-1228.
+Dans la conception de notre tutoriel les fonctions qui nous ont été le plus utiles ont été :
+```
+highlight_controls
 
-
+```
 
