@@ -48,13 +48,13 @@ Supprimer le deuxième bloc _sub\_ressource_ étant donné que nous faisons votr
 
 # Concevoir un tutoriel
 
-La majorité du code de votre tutoriel sera contenu dans le script dont le chemin est ecrit dans la variable tour_path que vous venez de définir dans la ressource de l'étape précédente. Ce script devra hériter du script de tour de base défini dans l'addon ```extends "res://addons/godot_tours/tour.gd"```
+La majorité du code de votre tutoriel sera contenu dans le script dont le chemin est écrit dans la variable tour_path que vous venez de définir dans la ressource de l'étape précédente. Ce script devra hériter du script de tour de base défini dans l'addon ```extends "res://addons/godot_tours/tour.gd"```
 
 ## Créer des bulles de dialogue
 
 ### Configuration préalable
 
-Vous êtes libre de changer les ressources et les aspects des éléments utiliser pour afficher les bulle de dialogue,mais dans ce tutoriel nous allons garder les liens vers les ressources fournient par Godot Tour. Comme nous allons régulièrement les réutiliser nous conseillons de les stocker dans des variables chez nous notre script débute donc de la manière suivante en réferençant quelques variables utiles et récupérant les éléments graphiques dont nous allons avoir besoin dans la suite.
+Vous êtes libre de changer les ressources et les aspects des éléments utilisés pour afficher les bulle de dialogue, mais dans ce tutoriel nous allons garder les liens vers les ressources fournies par Godot Tour. Comme nous allons régulièrement les réutiliser, nous conseillons de les stocker dans des variables. Chez nous, notre script débute donc de la manière suivante en réferençant quelques variables utiles et en récupérant les éléments graphiques dont nous allons avoir besoin dans la suite :
 ```
 extends "res://addons/godot_tours/tour.gd"
 
@@ -90,7 +90,7 @@ var scene_main := "res://main.tscn"
 
 #### La plus basique des bulles
 
-Le code pour créer une bulle basique est le suivant, il se met dans le une fonction _build() surchargeant celle définie dans tour.gd. Le code des bulles est mis les unes à la suite des autres séparée pas des fonction "complete_step()"
+Le code pour créer une bulle basique est le suivant. Il se place dans une fonction _build() surchargeant celle définie dans tour.gd. Le code des bulles est mis les unes à la suite des autres, séparées par des fonctions "complete_step()" :
 
 ```
 bubble_move_and_anchor(interface.canvas_item_editor, Bubble.At.CENTER) Précise la place de la bulle dans l'éditeur
@@ -101,30 +101,27 @@ bubble_move_and_anchor(interface.canvas_item_editor, Bubble.At.CENTER) Précise 
 	) # Permet d'ajouter plusieurs lignes de code. Avant chaque élément de l'Array
 	complete_step() #Cet fonction permet de retirer la bulle quand l'étape est terminée
 ```
-Pour trouver les autres positions possible de la bulle par exemple ne pas hésitez à faire de CTRL+ CLick pour se balader dans le code source ou laisser l'autocomplétion de l'éditeur porposer les différentes valeurs possibles.
+Pour trouver les autres positions possibles de la bulle, par exemple, n'hésitez pas à faire un Ctrl + Clic pour vous balader dans le code source ou laisser l'autocomplétion de l'éditeur proposer les différentes valeurs possibles.
 
-Pour ajouter l'étape suivante il su
-
-
-##### Ajouter une tache en cheklist
-Pour ajouter une tache a completer pour avancer dans le tutoriel la solution la plus simple consiste à utiliser une des fonction définites dans tour.gd ne nécessitant que une reference et une description par exemple :
+##### Ajouter une tâche en cheklist
+Pour ajouter une tâche à compléter pour avancer dans le tutoriel, la solution la plus simple consiste à utiliser une des fonctions définies dans tour.gd, ne nécessitant qu'une référence et une description. Par exemple :
 ```
 func bubble_add_task_press_button(button: Button, description := "") -> void:
 func bubble_add_task_toggle_button(button: Button, is_toggled := true, description := "") -> void:
 func bubble_add_task_select_nodes_by_path(node_paths: Array[String], description_override := "") -> void:
 
 ```
-Ces fonctions sont décrites en définies et commentées en détail entre les lignes 600 et 900 de tour.gd
+Ces fonctions sont décrites et commentées en détail entre les lignes 600 et 900 de tour.gd.
 
-Vous voulez faire une tache spécifique et aucune des fonctions évoquées précédemment ne correspond, pas de problèmes il suffi d'utiliser la fonction "bubble_add_task".
+Vous voulez faire une tâche spécifique et aucune des fonctions évoquées précédemment ne correspond ? Pas de problème, il suffit d'utiliser la fonction "bubble_add_task".
 
-Cette fonction définit elle aussi dant "tour.gd" prend 4 paramêtres dont un optionnel
-- un String pour le nom de la tache
-- Un entier pour la valeur d'avancement à obtenir pour valider la tache
-- Une fonction (le type exact est Callable) qui renvoir un entier correspondant a la valeur d'avancement 
-- (optionnelle) Une fonction s'executant en cas d'erreur dans la tache
+Cette fonction, définie elle aussi dans "tour.gd", prend 4 paramètres, dont un optionnel :
+- un String pour le nom de la tâche
+- un entier pour la valeur d'avancement à obtenir pour valider la tâche
+- une fonction (le type exact est Callable) qui renvoie un entier correspondant à la valeur d'avancement 
+- (optionnel) une fonction s'exécutant en cas d'erreur dans la tâche
 
-En exemple voici une tache dans laquel nous vérifions que la CollisionShape3D possédait bien la collisionShape adaptée.
+Voici un exemple où nous vérifions que la CollisionShape3D possède bien la CollisionShape adaptée :
 
 ```
 bubble_add_task(
@@ -143,38 +140,41 @@ bubble_add_task(
 	)
 ```
 
-Si vous voulez ajouter plusieurs taches à une seule bulle il vous suffi d'appeler plusieurs fois bubble_add_task
+Si vous voulez ajouter plusieurs tâches à une seule bulle, il vous suffit d'appeler plusieurs fois bubble_add_task.
 
-###Obtenir la référence d'un noeud de l'éditeur et informations préalables
-Une information qui est importante pour comprendre les fonctions qui seront utilisées dans les prochaines parties est le fait que les interface de l'éditeur godot sont construient de la même manière qu'une scène. Certains de ces noeud sont des éléments instaciable de godotscript comme les boutons, les panneaux et les conteneurs composant les interfaces graphiques. D'autres (une minorité) non car définis en c++ et donc ne pouvant être instanciés dela même manière. 
-Pour accéder à ces noeuds de l'éditeur nous allons utiliser la variable "interface" définit dans "tour.gd".
-Cette variable est de type EditorInterfaceAccess est definie dans le script "editor_interface_access.gd" dans le dossier du plugin.
-C'est dans ce script son définies de nombreuses variables contenant des référence vers les noeuds de l'éditeur. Comme par exemple "spacial_editor" qui permet d'obtenir la référence de la fenetre de visualisation de scène en 3D ou "inspector_dock" qui permet d'obtenir la référencec de la fenêtre de l'inspecteur.
+### Obtenir la référence d'un noeud de l'éditeur et informations préalables
+Une information importante pour comprendre les fonctions utilisées dans les prochaines parties est le fait que les interfaces de l'éditeur Godot sont construites de la même manière qu'une scène. Certains de ces noeuds sont des éléments instanciables de GodotScript comme les boutons, les panneaux et les conteneurs composant les interfaces graphiques. D'autres (une minorité) ne le sont pas car définis en C++ et donc ne pouvent pas être instanciés de la même manière. 
+Pour accéder à ces noeuds de l'éditeur, nous allons utiliser la variable "interface" définie dans "tour.gd".
+Cette variable est de type EditorInterfaceAccess et est définie dans le script "editor_interface_access.gd" dans le dossier du plugin.
+C'est dans ce script que sont définies de nombreuses variables contenant des références vers les noeuds de l'éditeur. Par exemple "spacial_editor" permet d'obtenir la référence de la fenêtre de visualisation de scène en 3D ou "inspector_dock" pour obtenir la référence de la fenêtre de l'inspecteur.
 
-De nombreux noeuds sont présent dedans, cependant pas tous. Par exemple pour ajouter mettre en surbrillance le bouton "Instancier une scène enfant" nous avons dû l'ajouter. 
+De nombreux noeuds sont présents, mais pas tous. Par exemple, pour mettre en surbrillance le bouton "Instancier une scène enfant", nous avons dû l'ajouter. 
 
-Pour ajouter une variable contenant la référence n'étant pas déjà dans "editor_interface_access.gd", il faut tout d'abord déclarer la variables comme sont déclarées les autres. Pour l'initialisation il faut pouvoir obtenir la référence à partir d'autres noeuds, nous conseillons d'utiliser le plugin qui est disponible sur ce projet pour voir l'arborescence de l'éditeur. Une fois le chemin connu on peut obtenir la référence à partir des noeuds plus facilement acessible en faisant des "get_child(...)"
+Pour ajouter une variable contenant une référence non présente dans "editor_interface_access.gd", il faut d'abord la déclarer comme les autres. Pour l'initialisation, il faut pouvoir obtenir la référence à partir d'autres noeuds. Nous conseillons d'utiliser le plugin disponible dans ce projet pour voir l'arborescence de l'éditeur. Une fois le chemin connu, on peut obtenir la référence à partir des noeuds plus facilement accessibles en faisant des "get_child(...)".
 
-Pour plus de propreté il faudrait ajouter le bouton dans l'appel de la fonction check_button_icons dans "editor_interface_access.gd" mais cela n'est pas obligatoire. Élément important à noter pour que les changements prennent effet (pour que la référence soit valide) il faut recharger le projet soit avec Projet>Recharger le projet actuelle soit en fermant et rouvrant l'éditeur 
+Pour plus de propreté, il faudrait ajouter le bouton dans l'appel de la fonction "check_button_icons" dans "editor_interface_access.gd", mais cela n'est pas obligatoire. Élément important à noter : pour que les changements prennent effet (et que la référence soit valide), il faut recharger le projet, soit avec **Projet > Recharger le projet actuel**, soit en fermant et rouvrant l'éditeur.
 
 
 ### Mettre en surbrillance des éléments
-Si nous voulons mettre en avant des éléments dans l'éditeur de nombreuses fonction sont disponibles et sont commentées entre les lignes 1055-1228.
-Dans la conception de notre tutoriel les fonctions qui nous ont été le plus utiles ont été :
+Si nous voulons mettre en avant des éléments dans l'éditeur, de nombreuses fonctions sont disponibles et commentées entre les lignes 1055-1228.
+Les fonctions les plus utiles pour nous dans la conception du tutoriel ont été :
 ```
-# Seul le premier  argument de ces fonctions est obligatoire. L'attribut play flash peut être interressant si on veut faire clignoter l'élément pour le rendre encore plus visible
-func highlight_controls(controls: Array[Control], play_flash := false) -> void #La fonction prend en compte une liste de noeuds de controle de l'éditeur que nous avons vu dans la partie précédente.
-func highlight_scene_nodes_by_name(names: Array[String], button_index := -1, do_center := true, play_flash := true) -> void #Prends la liste des noms des noeuds dans la scène, en cas de doublons il est plus recommendé de fonctionné par chemin
-func highlight_scene_nodes_by_path(paths: Array[String], button_index := -1, do_center := true, play_flash := true) -> void # Prends la liste des chemins des noeuds dans la scène
+#Seul le premier argument de ces fonctions est obligatoire. L'attribut play flash peut être interressant si on veut faire clignoter l'élément pour le rendre encore plus visible
+func highlight_controls(controls: Array[Control], play_flash := false) -> void #Prend en compte une liste de noeuds de contrôle de l'éditeur.
+func highlight_scene_nodes_by_name(names: Array[String], button_index := -1, do_center := true, play_flash := true) -> void #Prends une liste de noms de noeuds dans la scène. En cas de doublons, il est plus recommandé d'utiliser les chemins.
+func highlight_scene_nodes_by_path(paths: Array[String], button_index := -1, do_center := true, play_flash := true) -> void #Prends la liste des chemins des noeuds dans la scène.
 
 ```
 
-Si nous voulons mettre en avant du code nous avons là une option avec la fonction ```func highlight_code(start: int, end := 0, caret := 0, do_center := true, play_flash := false) -> void" qui prends en compte la ligne de début et de fin de surbrillance du code (toute deux inclusive).
+Pour mettre en avant du code, on peut utiliser la fonction : 
+```func highlight_code(start: int, end := 0, caret := 0, do_center := true, play_flash := false) -> void
+```
+Elle prend en compte la ligne de début et de fin de surbrillance du code (toutes deux incluses).
 
-Il est a noté que comme dans le cas des taches si on veut mettre en surbrillance différentes parties de code on peut appeler plusieurs fois cette fonction, attention cependant, si pendant le tutoriel le sujet saute des ligne, les mauvaises lignes seront en surbrillance.
+Notes : comme dans le cas des tâches, si on veut mettre en surbrillance différentes parties de code, on peut appeler plusieurs fois cette fonction. Attention cependant : si pendant le tutoriel le sujet saute des lignes, les mauvaises lignes seront en surbrillance.
 
 ### Changer de fenêtre dans l'éditeur
-Il se peut que votre tutoriel veillent alterner entre du code, une scène 2D et une scène 3D. Pour changer la fenêtre active de l'éditeur des fonctions simples sont définies :
+Il se peut que votre tutoriel veille alterner entre du code, une scène 2D et une scène 3D. Pour changer la fenêtre active de l'éditeur, des fonctions simples sont définies :
 ```
 func context_set_2d() -> void
 func context_set_3d() ->void
@@ -182,17 +182,17 @@ func context_set_script() ->void
 func context_set_game() ->void
 ```
 ### Ajouter des animations de souris
-On peut aussi ajouter des animation avec un curseur pour montrer où appuyer ou comment déplacer la souris. Les fonction pour l'animation d'un curseur sont présentes entre les lignes 1230 et 1360 de tour.gd
+On peut aussi ajouter des animations avec un curseur pour montrer où appuyer ou comment déplacer la souris. Les fonctions pour l'animation d'un curseur sont présentes entre les lignes 1230 et 1360 de "tour.gd".
 
-Nous avons majoritairement utilisé les fonctions  : 
+Nous avons majoritairement utilisé les fonctions suivantes : 
 ```
-func mouse_move_by_position(from: Vector2, to: Vector2) -> void #Pour déplacer la souris entre deux points, si l'on veut pointer un objet on peut récupérer son attribut .global_position 
+func mouse_move_by_position(from: Vector2, to: Vector2) -> void #Pour déplacer la souris entre deux points. Si l'on veut pointer un objet, on peut récupérer son attribut .global_position.
 ```
-et 
+Et :
 ```
-func mouse_click(loops := 1) -> void #qui anime un nombre de clique égal à l'argument loop
+func mouse_click(loops := 1) -> void #Anime un nombre de clics égal à l'argument loops
 ```
-Nous avons aussi du utiliser la fonction "mouse_move_by_callable" qui permet d'effectuer le déplacement pas des position calculées à l'execution. C'est par exemple le cas de ce déplacement dont nous avions besoin pour aller d'un de la scène à un autre :
+Nous avons aussi dû utiliser la fonction "mouse_move_by_callable" qui permet d'effectuer le déplacement par des positions calculées à l'exécution. C'est le cas, par exemple, pour aller d'un noeud de la scène à un autre :
 ```
 mouse_move_by_callable(
 	get_tree_item_center_by_path.bind(interface.scene_tree, ("Circuit")),
