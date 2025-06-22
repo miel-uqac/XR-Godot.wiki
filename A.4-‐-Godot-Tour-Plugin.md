@@ -267,4 +267,4 @@ Pour changer la langue utilisée dans le projet (utile pour les tests), utilisez
 ```
 TranslationServer.set_locale("fr")
 ```
-Évidemment changer la langue de l'éditeur marche aussi. 
+Évidemment changer la langue de l'éditeur marche aussi. Le tour sera dans la langue de l'éditeur en l'absence de commandes supplémentaires.
