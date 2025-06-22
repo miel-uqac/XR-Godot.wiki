@@ -199,3 +199,71 @@ mouse_move_by_callable(
 	get_tree_item_center_by_path.bind(interface.scene_tree, ("Circuit/Bille")),
 )
 ```
+
+# Ajouter la traduction à votre guide
+
+Godot Tour prend en charge la traduction multilingue en s'appuyant sur le système d’internationalisation de Godot, basé sur les fichiers de type gettext (.po, .mo). Cette section vous explique comment rendre votre tutoriel traduisible, extraire les chaînes de texte, les traduire, et les intégrer dans votre projet.
+
+## Préparer le texte à traduire
+
+Tous les textes que vous souhaitez traduire doivent être enveloppés dans la fonction gtr() au lieu d’être écrits en clair. Cela permet à Godot de les détecter automatiquement lors de l’extraction.
+
+Exemple :
+```
+bubble_add_text([gtr("Nous allons maintenant ajouter une bille au jeu.")])
+bubble_set_title(gtr("Ajoutons une bille"))
+```
+
+Si vous oubliez de passer un texte dans gtr(), il ne sera pas pris en compte dans la traduction.
+
+## Extraire les chaînes traduisibles
+
+* Dans l’éditeur Godot, ouvrez le menu Projet > Paramètres du projet > Localisation > Génération POT.
+
+* Sélectionnez les fichiers à analyser (ceux de votre tutoriel notamment).
+
+* Cliquez sur Générer POT : cela génère un fichier \".pot\", contenant toutes les chaînes passées dans gtr().
+
+Ce fichier \".pot\" est un modèle de traduction. Il ne contient pas encore les traductions, mais liste tous les textes originaux à traduire.
+
+## Créer et modifier un fichier \".po\"
+
+Le fichier \".po\" est un fichier de traduction textuel basé sur le \".pot\". Il contient deux champs par chaîne :
+```
+msgid "Ajoutons une bille"
+msgstr "Let's add a marble"
+```
+Vous pouvez créer ce fichier avec un éditeur spécialisé comme :
+
+* Poedit (simple et visuel)
+
+* n’importe quel éditeur de texte
+
+Astuce : pour passer d’un .pot à un .po, vous pouvez simplement ouvrir le \".pot\" avec Poedit et sauvegarder une version \".po\".
+
+## Qu’est-ce qu’un fichier \".mo\" ?
+
+Le \".mo\" est la version compilée (binaire) d’un fichier \".po\", utilisée en exécution.
+
+    .po : lisible par un humain
+
+    .mo : rapide à charger par le moteur Godot
+
+Pas besoin de le créer vous-même : lorsque vous ajoutez un fichier \".po\" dans Godot, il génère automatiquement un \".mo\" à l’intérieur du dossier.
+Ajouter la traduction dans votre projet
+
+* Placez votre fichier \".po\" dans le dossier locale/ à la racine de votre tour.
+
+* Allez dans Projet > Paramètres du projet > Localisation > Traductions.
+
+* Cliquez sur Ajouter... et sélectionnez votre fichier \".po\".
+
+* Godot va automatiquement compiler un fichier \".mo\".
+
+** Tester la traduction
+
+Pour changer la langue utilisée dans le projet (utile pour les tests), utilisez le code suivant dans un script appelé au lancement du projet :
+
+```
+TranslationServer.set_locale("fr")
+```
