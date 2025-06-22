@@ -260,7 +260,7 @@ Ajouter la traduction dans votre projet
 
 * Godot va automatiquement compiler un fichier \".mo\".
 
-** Tester la traduction
+## Tester la traduction
 
 Pour changer la langue utilisée dans le projet (utile pour les tests), utilisez le code suivant dans un script appelé au lancement du projet :
 
