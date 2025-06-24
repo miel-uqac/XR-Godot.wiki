@@ -95,13 +95,13 @@ var scene_main := "res://main.tscn"
 The code to create a basic bubble is the following. It is located in a _build() function overriding the one defined in tour.gd. The bubbles' respective codes are following each other, separated by "complete_step()" functions : 
 
 ```
-bubble_move_and_anchor(interface.canvas_item_editor, Bubble.At.CENTER) Précise la place de la bulle dans l'éditeur
-	bubble_set_avatar_at(Bubble.AvatarAt.CENTER) #précise la place de l'avatar
-	bubble_set_title("Ajoutons une bille") #Titre de la bulle
-	bubble_add_text(
-		["Nous allons maintenant ajouter une bille au jeu.",]
-	) # Permet d'ajouter plusieurs lignes de code. Avant chaque élément de l'Array
-	complete_step() #Cet fonction permet de retirer la bulle quand l'étape est terminée
+bubble_move_and_anchor(interface.canvas_item_editor, Bubble.At.CENTER) # Specifies the bubble's location in the editor
+bubble_set_avatar_at(Bubble.AvatarAt.CENTER) # Specifies the avatar's location in the bubble
+bubble_set_title("Ajoutons une bille") #Bubble's title
+bubble_add_text(
+	["Nous allons maintenant ajouter une bille au jeu.",]
+) # Permet d'ajouter plusieurs lignes de code. Avant chaque élément de l'Array
+complete_step() #Cet fonction permet de retirer la bulle quand l'étape est terminée
 ```
 Pour trouver les autres positions possibles de la bulle, par exemple, n'hésitez pas à faire un Ctrl + Clic pour vous balader dans le code source ou laisser l'autocomplétion de l'éditeur proposer les différentes valeurs possibles.
 
