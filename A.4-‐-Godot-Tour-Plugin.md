@@ -97,37 +97,37 @@ The code to create a basic bubble is the following. It is located in a _build() 
 ```
 bubble_move_and_anchor(interface.canvas_item_editor, Bubble.At.CENTER) # Specifies the bubble's location in the editor
 bubble_set_avatar_at(Bubble.AvatarAt.CENTER) # Specifies the avatar's location in the bubble
-bubble_set_title("Ajoutons une bille") #Bubble's title
+bubble_set_title("Let's add a marble") #Bubble's title
 bubble_add_text(
-	["Nous allons maintenant ajouter une bille au jeu.",]
-) # Permet d'ajouter plusieurs lignes de code. Avant chaque élément de l'Array
-complete_step() #Cet fonction permet de retirer la bulle quand l'étape est terminée
+	["We will now add a marble to the game.",]
+)
+complete_step() #Delete the bubble when the step is completed
 ```
-Pour trouver les autres positions possibles de la bulle, par exemple, n'hésitez pas à faire un Ctrl + Clic pour vous balader dans le code source ou laisser l'autocomplétion de l'éditeur proposer les différentes valeurs possibles.
+To find other possible positions for the bubble, try to use Ctrl + Left Click to go through the source code, or let the editor's auto-completion offer the different values available.
 
-##### Ajouter une tâche en cheklist
-Pour ajouter une tâche à compléter pour avancer dans le tutoriel, la solution la plus simple consiste à utiliser une des fonctions définies dans tour.gd, ne nécessitant qu'une référence et une description. Par exemple :
+##### Add a task in the checklist
+To add a task to complete in order to advance in the tour, the easiest solution is to use on of the functions defined in tour.gd, using only a reference and a description. For instance : 
 ```
 func bubble_add_task_press_button(button: Button, description := "") -> void:
 func bubble_add_task_toggle_button(button: Button, is_toggled := true, description := "") -> void:
 func bubble_add_task_select_nodes_by_path(node_paths: Array[String], description_override := "") -> void:
 
 ```
-Ces fonctions sont décrites et commentées en détail entre les lignes 600 et 900 de tour.gd.
+These functions are well-described and commented between lines 600 and 900 in tour.gd.
 
-Vous voulez faire une tâche spécifique et aucune des fonctions évoquées précédemment ne correspond ? Pas de problème, il suffit d'utiliser la fonction "bubble_add_task".
+If you want to ask for a specific task, and no function mentioned above corresponds to your needs, you can simply use the `bubble_add_task` function.
 
-Cette fonction, définie elle aussi dans "tour.gd", prend 4 paramètres, dont un optionnel :
-- un String pour le nom de la tâche
-- un entier pour la valeur d'avancement à obtenir pour valider la tâche
-- une fonction (le type exact est Callable) qui renvoie un entier correspondant à la valeur d'avancement 
-- (optionnel) une fonction s'exécutant en cas d'erreur dans la tâche
+This function, also defined in tour.gd, has 4 parameters, including an optional one : 
+- a String for the task's name
+- an integer for the progress value necessary to validate the task
+- a Callable function returning a integer corresponding to the progress value
+- (Optional) a Callable function called if an error is thrown during the task
 
-Voici un exemple où nous vérifions que la CollisionShape3D possède bien la CollisionShape adaptée :
+Here is an example where we check that the CollisionShape3D node possesses the correct CollisionShape : 
 
 ```
 bubble_add_task(
-		("Ajouter une SphereShape3D."),
+		("Add a SphereShape3D."),
 		1,
 		func task_open_start_scene(task: Task) -> int:
 			var scene_root: Node = EditorInterface.get_edited_scene_root()
@@ -142,59 +142,55 @@ bubble_add_task(
 	)
 ```
 
-Si vous voulez ajouter plusieurs tâches à une seule bulle, il vous suffit d'appeler plusieurs fois bubble_add_task.
+If you want to add multiple tasks to the same bubble, you simply need to call `bubble_add_task` multiple times.
 
-### Obtenir la référence d'un noeud de l'éditeur et informations préalables
-Une information importante pour comprendre les fonctions utilisées dans les prochaines parties est le fait que les interfaces de l'éditeur Godot sont construites de la même manière qu'une scène. Certains de ces noeuds sont des éléments instanciables de GodotScript comme les boutons, les panneaux et les conteneurs composant les interfaces graphiques. D'autres (une minorité) ne le sont pas car définis en C++ et donc ne pouvent pas être instanciés de la même manière. 
-Pour accéder à ces noeuds de l'éditeur, nous allons utiliser la variable "interface" définie dans "tour.gd".
-Cette variable est de type EditorInterfaceAccess et est définie dans le script "editor_interface_access.gd" dans le dossier du plugin.
-C'est dans ce script que sont définies de nombreuses variables contenant des références vers les noeuds de l'éditeur. Par exemple "spacial_editor" permet d'obtenir la référence de la fenêtre de visualisation de scène en 3D ou "inspector_dock" pour obtenir la référence de la fenêtre de l'inspecteur.
+### Getting a node's reference and preliminary information
+An important fact to know in order to understand the functions used in the next parts is that the Godot Editor's interfaces are built as any other scene. Some nodes are instanciable GodotScript items like buttons, panels et containers. Other, though rare, are defined in C++ and thus cannot be instantiated the same way.
+To access these nodes in the editor, we need to use the `interface` variable defined in tour.gd.
+This variable is an EditorInterfaceAccess, defined in the `editor_interface_access.gd` script in the plugin's folder.
+In this script, many variables containing references to the editor's nodes are defined. For instance, `spacial_editor` allows us to get the reference to the 3D scene viewer.
 
-De nombreux noeuds sont présents, mais pas tous. Par exemple, pour mettre en surbrillance le bouton "Instancier une scène enfant", nous avons dû l'ajouter. 
+A lot of nodes are defined there, but not all. For example, to highlight the "Instantiate a child scene" button, we had to add it ourselves.
 
-Pour ajouter une variable contenant une référence non présente dans "editor_interface_access.gd", il faut d'abord la déclarer comme les autres. Pour l'initialisation, il faut pouvoir obtenir la référence à partir d'autres noeuds. Nous conseillons d'utiliser le plugin disponible dans ce projet pour voir l'arborescence de l'éditeur. Une fois le chemin connu, on peut obtenir la référence à partir des noeuds plus facilement accessibles en faisant des "get_child(...)".
+To add a variable containing a reference not defined in `editor_interface_access.gd`, we first need to declare it just like the others. To initialize it, we nee to get the reference from other nodes. We suggest using the Editor Tree plugin available in this project to see the editor's tree. Once we know the path of the element we want to retrieve, we can get its reference from more accessible nodes using `get_child(...)`calls.
 
-Pour plus de propreté, il faudrait ajouter le bouton dans l'appel de la fonction "check_button_icons" dans "editor_interface_access.gd", mais cela n'est pas obligatoire. Élément important à noter : pour que les changements prennent effet (et que la référence soit valide), il faut recharger le projet, soit avec **Projet > Recharger le projet actuel**, soit en fermant et rouvrant l'éditeur.
+To make things cleaner, we could add the button in the call to the `check_button_icons` function in `editor_interface_access.gd`, but it is not necessary. A notable fact : In order for the changes to be active (and the reference to be valid), we need to reload the project, either by using **Project -> Reload current project**, or by closing and reopening the editor.
 
-
-### Mettre en surbrillance des éléments
-Si nous voulons mettre en avant des éléments dans l'éditeur, de nombreuses fonctions sont disponibles et commentées entre les lignes 1055-1228.
-Les fonctions les plus utiles pour nous dans la conception du tutoriel ont été :
+### Highlighting elements
+If you want to highlight elements within the editor, several functions are available and commented between the lines 1055 and 1228.
+The ones we found most useful during the creation of this tour were : 
 ```
-#Seul le premier argument de ces fonctions est obligatoire. L'attribut play flash peut être interressant si on veut faire clignoter l'élément pour le rendre encore plus visible
-func highlight_controls(controls: Array[Control], play_flash := false) -> void #Prend en compte une liste de noeuds de contrôle de l'éditeur.
-func highlight_scene_nodes_by_name(names: Array[String], button_index := -1, do_center := true, play_flash := true) -> void #Prends une liste de noms de noeuds dans la scène. En cas de doublons, il est plus recommandé d'utiliser les chemins.
-func highlight_scene_nodes_by_path(paths: Array[String], button_index := -1, do_center := true, play_flash := true) -> void #Prends la liste des chemins des noeuds dans la scène.
+# Only the first parameter is necessary. The play_flash attribute can be interesting if we want to make the element blink, to make it even more visible
+func highlight_controls(controls: Array[Control], play_flash := false) -> void #Takes a list of Control nodes in the editor.
+func highlight_scene_nodes_by_name(names: Array[String], button_index := -1, do_center := true, play_flash := true) -> void #Takes a list of names of nodes in the editor. In case of duplicates, it is safer to use paths.
+func highlight_scene_nodes_by_path(paths: Array[String], button_index := -1, do_center := true, play_flash := true) -> void #Takes a list of paths of nodes in the editor.
 
 ```
 
-Pour mettre en avant du code, on peut utiliser la fonction : 
+To highlight pieces of code, we can use the following function : 
 ```func highlight_code(start: int, end := 0, caret := 0, do_center := true, play_flash := false) -> void
 ```
-Elle prend en compte la ligne de début et de fin de surbrillance du code (toutes deux incluses).
+It takes the starting and ending line (included).
 
-Notes : comme dans le cas des tâches, si on veut mettre en surbrillance différentes parties de code, on peut appeler plusieurs fois cette fonction. Attention cependant : si pendant le tutoriel le sujet saute des lignes, les mauvaises lignes seront en surbrillance.
+NB : As for the tasks, if we want to highlight different parts of the code, we can call this function several times. However, if during the tour the user jumps lines, the wrong lines will be highlighted.
 
-### Changer de fenêtre dans l'éditeur
-Il se peut que votre tutoriel veille alterner entre du code, une scène 2D et une scène 3D. Pour changer la fenêtre active de l'éditeur, des fonctions simples sont définies :
+### Switching windows
+Your tour might need to switch between code, 2D and 3D scenes. To change the editor's active window, simple functions are defined : 
 ```
 func context_set_2d() -> void
 func context_set_3d() ->void
 func context_set_script() ->void
 func context_set_game() ->void
 ```
-### Ajouter des animations de souris
-On peut aussi ajouter des animations avec un curseur pour montrer où appuyer ou comment déplacer la souris. Les fonctions pour l'animation d'un curseur sont présentes entre les lignes 1230 et 1360 de "tour.gd".
+### Adding mouse animations
+We can alos add animations with a cursor to show where to click or how to move the mouse. Functions for animating the cursor are defined between the lines 1230 and 1360 in `tour.gd`.
+We mostly used the following functions : 
+```
+func mouse_move_by_position(from: Vector2, to: Vector2) -> void #To move the cursor between two points. If we want to point an object, we can get its global_position attribute
 
-Nous avons majoritairement utilisé les fonctions suivantes : 
+func mouse_click(loops := 1) -> void #Animates a number of clicks equal to loops
 ```
-func mouse_move_by_position(from: Vector2, to: Vector2) -> void #Pour déplacer la souris entre deux points. Si l'on veut pointer un objet, on peut récupérer son attribut .global_position.
-```
-Et :
-```
-func mouse_click(loops := 1) -> void #Anime un nombre de clics égal à l'argument loops
-```
-Nous avons aussi dû utiliser la fonction "mouse_move_by_callable" qui permet d'effectuer le déplacement par des positions calculées à l'exécution. C'est le cas, par exemple, pour aller d'un noeud de la scène à un autre :
+We also needed to use the `mouse_move_by_callable` function, which allows us to move between positions calculated at runtime. For instance, to got from one node to another : 
 ```
 mouse_move_by_callable(
 	get_tree_item_center_by_path.bind(interface.scene_tree, ("Circuit")),
@@ -202,24 +198,24 @@ mouse_move_by_callable(
 )
 ```
 
-# Ajouter la traduction à votre guide
+# Translating your tour
 
-Godot Tour prend en charge la traduction multilingue en s'appuyant sur le système d’internationalisation de Godot, basé sur les fichiers de type gettext (.po, .mo). Cette section vous explique comment rendre votre tutoriel traduisible, extraire les chaînes de texte, les traduire, et les intégrer dans votre projet.
+Godot Tour supports multilingual translation by using the internationalisation system of Godot, based on gettext type files (.po, .mo). This section explains how to make your tour translatable, how to extract, translate and integrate strings of text into your project.
 
-## Préparer le texte à traduire
+## Preparing the text to be translated
 
-Tous les textes que vous souhaitez traduire doivent être enveloppés dans la fonction gtr() au lieu d’être écrits en clair. Cela permet à Godot de les détecter automatiquement lors de l’extraction.
+All the texts you want to translate must be wrapped in the `gtr()` function instead of being written plainly. This allows Godot to automatically detect them during the extraction.
 
-Exemple :
 ```
-bubble_add_text([gtr("Nous allons maintenant ajouter une bille au jeu.")])
-bubble_set_title(gtr("Ajoutons une bille"))
+bubble_add_text([gtr("We will now add a marble to the game.")])
+bubble_set_title(gtr("Let's add a marble"))
 ```
 
-Si vous oubliez de passer un texte dans gtr(), il ne sera pas pris en compte dans la traduction.
+If you forget to wrap a text in `gtr()`, it will not be included in the translation.
 
-## Extraire les chaînes traduisibles
+## Extracting translatable strings
 
+* In the Godot Editor, go to Project -> Project settings -> Localisation -> POT generation (TAKE IT FROM HERE : NOT FINISHED)
 * Dans l’éditeur Godot, ouvrez le menu Projet > Paramètres du projet > Localisation > Génération POT.
 
 * Sélectionnez les fichiers à analyser (ceux de votre tutoriel notamment).
