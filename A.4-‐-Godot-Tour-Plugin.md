@@ -1,25 +1,26 @@
-# Installer Godot Tour
+# Installing Godot Tour
 
-Godot Tour est un add-on qui permet de créer des tutoriels ou guides sur l'éditeur Godot. Cette page a pour but de vous donner des indications claires sur son installation sur votre projet.
+Godot Tour is an add-on that allows us to create tutorials or guides on the Godot Editor. In this page, you will find clear instructions on its installation in your project.
 
-## Récupérer les fichiers
+## Retrieving the files
 
-Vous pouvez récupérer les fichiers à partir du projet GitHub suivant : [Godot Tours: 101 - The Godot Editor](https://github.com/gdquest-demos/godot-tours-101-the-godot-editor). Il s'agit d'un projet réalisé par Nathan Lovato pour présenter l'éditeur Godot à travers un exemple de jeu 2D.
-Après avoir téléchargé le zip, vous pouvez soit importer le projet dans Godot ce que je conseille pour voir de quoi le plugin est capable, soit décompresser le zip afin d'avoir un accès direct aux fichiers qui nous intéressent.
+You can get the Godot Tour files from this GitHub project : [Godot Tours: 101 - The Godot Editor](https://github.com/gdquest-demos/godot-tours-101-the-godot-editor). It is a project by Nathan Lovato presenting the Godot Editor through a 2D game example.
+After downloading the zip file, you can either import the project in Godot to see what the plugin can do, or unzip it to have direct access to the files you need.
 
-## Transférer les fichiers
+## Transfering the files
 
-Copier-coller dans votre projet les dossiers addons, assets et tours, et le fichier _godot_tours.tres_. Aller ensuite dans Projet>Paramètres du projet...>Extensions pour activer Godot Tour. Pour finir, rechargez le projet afin d'avoir accès au tour.
+Copy in your project the `addons`, `assets` and `tours` folders, as well as the _godot_tours.tres_ file. Then, go to Project -> Project settings -> Extensions to enable Godot Tour. Finally, reload the project to access the tour.
 
-# Adapter à votre projet
+# Fitting Godot Tour to your project
 
-Comme vous avez pu le remarquer, vous avez ramené le guide avec ses dépendances et donc c'est à vous d'adapter certains fichiers pour que ce guide devienne le vôtre. Nous allons procéder par étape en identifiant quels sont les fichiers à modifier afin d'arriver à notre fin.
+If you have followed this page until now, you have imported the tour with its dependencies in your project. It is now up to you to edit some files to fit the tour to your needs. We will proceed step by step by identifying which files you will need to edit.
 
-## La fenêtre d'intro
+## Introduction window
 ![image](https://github.com/user-attachments/assets/dc9bd7b9-39dd-4513-b640-83687135f31b)
 
-Nous allons modifier le nom du guide que vous voulez créer. Vous pouvez aussi le rendre inaccessible.
-Ouvrez le fichier _godot_tours.tres_ avec l'éditeur de votre choix.
+We will change the name of the tour. You can also disable it.
+Open the _godot_tours.tres_ file using your preferred editor.
+
 ```[gd_resource type="Resource" load_steps=5 format=3 uid="uid://c2s3yi41l51dc"]
 
 [ext_resource type="Script" uid="uid://cr8qgsi12eexm" path="res://addons/godot_tours/godot_tour_list.gd" id="1_jcgwy"]
@@ -45,16 +46,17 @@ tours = [SubResource("Resource_vrl3d"), SubResource("Resource_7h6kp")]
 ```
 
 Supprimer le deuxième bloc _sub\_ressource_ étant donné que nous faisons votre premier guide. Remplacez le _title_ par le nom que vous voulez donner à votre guide et voilà, la fenêtre contient uniquement votre guide.
+Delete the second bloc _sub\_ressource_ , as we are making our first tour. Replace _title_ by the name of your tour, and voilà, the introduction window only contains your tour.
 
-# Concevoir un tutoriel
+# Making a tour
 
-La majorité du code de votre tutoriel sera contenu dans le script dont le chemin est écrit dans la variable tour_path que vous venez de définir dans la ressource de l'étape précédente. Ce script devra hériter du script de tour de base défini dans l'addon ```extends "res://addons/godot_tours/tour.gd"```
+The majority of the tour's code will be in the script at the path written in the tour_path variable you just defined in the previous step's resource. This script will need to inherit the base tour's script, defined in the addon ```extends "res://addons/godot_tours/tour.gd"```
 
-## Créer des bulles de dialogue
+## Making speech bubbles
 
-### Configuration préalable
+### Preliminary configuration
 
-Vous êtes libre de changer les ressources et les aspects des éléments utilisés pour afficher les bulle de dialogue, mais dans ce tutoriel nous allons garder les liens vers les ressources fournies par Godot Tour. Comme nous allons régulièrement les réutiliser, nous conseillons de les stocker dans des variables. Chez nous, notre script débute donc de la manière suivante en réferençant quelques variables utiles et en récupérant les éléments graphiques dont nous allons avoir besoin dans la suite :
+You are free to change the resources and designs of the elements used to display speech bubbles, but in this guide we will keep the links to the resources provided by Godot Tour. As we will reuse them often, we advise you to store them in variables. Our script begins by referencing some useful variables and retrieving graphic elements we will need in the future : 
 ```
 extends "res://addons/godot_tours/tour.gd"
 
@@ -86,11 +88,11 @@ const ICONS_MAP = {
 var scene_main := "res://main.tscn"
 ```
 
-### Créer une bulle 
+### Creating a speech bubble 
 
-#### La plus basique des bulles
+#### The most basic bubble
 
-Le code pour créer une bulle basique est le suivant. Il se place dans une fonction _build() surchargeant celle définie dans tour.gd. Le code des bulles est mis les unes à la suite des autres, séparées par des fonctions "complete_step()" :
+The code to create a basic bubble is the following. It is located in a _build() function overriding the one defined in tour.gd. The bubbles' respective codes are following each other, separated by "complete_step()" functions : 
 
 ```
 bubble_move_and_anchor(interface.canvas_item_editor, Bubble.At.CENTER) Précise la place de la bulle dans l'éditeur
