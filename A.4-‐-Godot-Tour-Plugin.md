@@ -45,7 +45,6 @@ script = ExtResource("1_jcgwy")
 tours = [SubResource("Resource_vrl3d"), SubResource("Resource_7h6kp")]
 ```
 
-Supprimer le deuxième bloc _sub\_ressource_ étant donné que nous faisons votre premier guide. Remplacez le _title_ par le nom que vous voulez donner à votre guide et voilà, la fenêtre contient uniquement votre guide.
 Delete the second bloc _sub\_ressource_ , as we are making our first tour. Replace _title_ by the name of your tour, and voilà, the introduction window only contains your tour.
 
 # Making a tour
@@ -215,54 +214,51 @@ If you forget to wrap a text in `gtr()`, it will not be included in the translat
 
 ## Extracting translatable strings
 
-* In the Godot Editor, go to Project -> Project settings -> Localisation -> POT generation (TAKE IT FROM HERE : NOT FINISHED)
-* Dans l’éditeur Godot, ouvrez le menu Projet > Paramètres du projet > Localisation > Génération POT.
+* In the Godot Editor, go to Project -> Project settings -> Localization -> POT generation
 
-* Sélectionnez les fichiers à analyser (ceux de votre tutoriel notamment).
+* Select the files to analyze
 
-* Cliquez sur Générer POT : cela génère un fichier \".pot\", contenant toutes les chaînes passées dans gtr().
+* Click on "Generate POT" : this will generate a \".pot\" file, containing all strings passed through gtr().
 
-Ce fichier \".pot\" est un modèle de traduction. Il ne contient pas encore les traductions, mais liste tous les textes originaux à traduire.
+This "\.pot\" file is a translation template. It does not contain the translations yet, but it lists all original texts to be translated.
 
-## Créer et modifier un fichier \".po\"
+## Create and edit a \".po\" file
 
-Le fichier \".po\" est un fichier de traduction textuel basé sur le \".pot\". Il contient deux champs par chaîne :
+A \".po\" file is a translation text file based on the \".pot\" file. It contains two fields for each string : 
+
 ```
 msgid "Ajoutons une bille"
 msgstr "Let's add a marble"
 ```
-Vous pouvez créer ce fichier avec un éditeur spécialisé comme :
+You can create this file with a dedicated editor like Poedit (simple, visual), or any text editor.
 
-* Poedit (simple et visuel)
+Tip : to go from a \".pot\" to a \".po\" file, simply open the \".pot\" file in Poedit and save a \".po\" version.
 
-* n’importe quel éditeur de texte
+## What is a \".mo\" file ?
 
-Astuce : pour passer d’un .pot à un .po, vous pouvez simplement ouvrir le \".pot\" avec Poedit et sauvegarder une version \".po\".
+A \".mo\" file is the compiled (binary) version of a \".po\" file, used at runtime.
 
-## Qu’est-ce qu’un fichier \".mo\" ?
+    .po : human-readable
 
-Le \".mo\" est la version compilée (binaire) d’un fichier \".po\", utilisée en exécution.
+    .mo : quick to load by the Godot Engine
 
-    .po : lisible par un humain
+No need to create it yourself : when you add a \".po\" file in Godot, the corresponding \".mo\" file is automatically generated within the same folder.
 
-    .mo : rapide à charger par le moteur Godot
+## Adding the translation to your project
 
-Pas besoin de le créer vous-même : lorsque vous ajoutez un fichier \".po\" dans Godot, il génère automatiquement un \".mo\" à l’intérieur du dossier.
-Ajouter la traduction dans votre projet
+* Put your \".po\" file in the `locale/` folder at the root of your tour.
 
-* Placez votre fichier \".po\" dans le dossier locale/ à la racine de votre tour.
+* Go to Project > Project Settings > Localization > Translations
 
-* Allez dans Projet > Paramètres du projet > Localisation > Traductions.
+* Click on `Add...` and select your \".po\" file
 
-* Cliquez sur Ajouter... et sélectionnez votre fichier \".po\".
+* Godot will automatically compile a \".mo\" file
 
-* Godot va automatiquement compiler un fichier \".mo\".
+## Testing the translation
 
-## Tester la traduction
-
-Pour changer la langue utilisée dans le projet (utile pour les tests), utilisez le code suivant dans un script appelé au lancement du projet :
+To change the language used in the project (useful for testing purposes), use the following code in a script called at the start of the project : 
 
 ```
 TranslationServer.set_locale("fr")
 ```
-Évidemment changer la langue de l'éditeur marche aussi. Le tour sera dans la langue de l'éditeur en l'absence de commandes supplémentaires.
+You can also change the language of the editor altogether. Without any additional instructions, the tour will be in the editor's language.
