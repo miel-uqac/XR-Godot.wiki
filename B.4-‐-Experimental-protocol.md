@@ -1,32 +1,30 @@
 # Steps
+1. Information and consent form (ICF)
+1. Choice of versionsorder ("standard/desktop" version or "spatial" version of the Godot Editor)
+1. If "spatial" version
+    * Familiarization with headset and controllers (2 to 5 minutes max **[TO BE DEFINED/ADJUSTED - ideally the shorter the better]**)
+    * Explanation of joystick controls for using the Godot editor (left and right click, scrolling)
+1. Performing the tutorial with the first version(12 to 15 minutes max **[TO BE DEFINED/ADJUSTED - ideally the shorter the better]**)
+1. Answer the 3 standardized forms (around 10 minutes)
+1. Repeat steps 3, 4 and 5 with the other version
+1. Answer the custom form
 
-# Étapes
-1. Formulaire d'information et de consentement (FIC)
-1. Choix de l'ordre des conditions (l'éditeur Godot de type « classique/bureau » ou « informatique spatiale »)
-1. Si c'est la condition « informatique spatiale »
-    * Familiarisation avec le casque et l'utilisation des manettes (2 à 5 minutes maximum **[À DÉFINIR/AJUSTER - idéalement le plus court]**)
-    * Explication des contrôles de la manette pour utiliser l'éditeur Godot (clic gauche et droit, défilement)
-1. Réalisation du tutoriel avec la première condition (12 à 15 minutes maximum **[À DÉFINIR/AJUSTER - idéalement le plus court]**)
-1. Répondre aux 3 questionnaires standardisés (environ 10 minutes)
-1. Répéter les étapes 3, 4 et 5 avec l'autre condition
-1. Répondre au questionnaire personnalisé
-
-# Formulaires
-## Standardisés
-Trois questionnaires provenant d'outils standardisés, à administrer dans l'ordre présenté ci-dessous, juste après la réalisation des tutoriels.
+# Forms
+## Standardized
+Three forms come from standardized tools, to be answered in the following order, right after completing the tutorials.
 
 ### NASA-TLX
-Questionnaire pour mesurer la charge de travail, comprenant 6 questions (environ 3 minutes).
+Measures the workload, containing 6 questions (around 3 minutes).
 [Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_NASA-TLX.docx)
 
 ### SUS (System Usability Scale)
-Questionnaire pour mesurer l'utilisabilité, comprenant 10 questions (environ 2 minutes).
+Measures the usability, containing 10 questions (around 2 minutes).
 [Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_SUS.docx)
 
 ### AttrakDiff
-Questionnaire pour mesurer l'expérience utilisateur, comprenant 28 questions (environ 5 minutes).
+Measure the User Experience, containing 28 questions (around 5 minutes).
 [Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_AttrakDiff.docx)
 
-## Personnalisé
-Un questionnaire personnalisé pour connaitre leur préférence entre les deux conditions et pour collecter des données qualitatives (commentaires sur leur choix et sur l'expérimentation elle-même), démographiques (age, genre) et d'expérience (avec les moteurs de jeu et l'informatique spatiale). 
+## Custom
+A custom form to learn about their preference between the two versions and to collect qualitative (commentary on their choice and on the experiment), demographic (age, gender), and experience data (with game engines and spatial computing).
 [Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_Personnalis%C3%A9.docx)
