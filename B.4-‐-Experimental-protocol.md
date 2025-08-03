@@ -1,3 +1,5 @@
+# Steps
+
 # Étapes
 1. Formulaire d'information et de consentement (FIC)
 1. Choix de l'ordre des conditions (l'éditeur Godot de type « classique/bureau » ou « informatique spatiale »)
