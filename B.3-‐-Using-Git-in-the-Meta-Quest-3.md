@@ -7,7 +7,7 @@ The goal of this process is to be doable in the Meta Quest headset without using
 # Installing termux using an apk
 Download the termux apk (https://f-droid.org/fr/packages/com.termux/ ou https://play.google.com/store/apps/details?id=com.termux&hl=fr&pli=1 )
 
-#Installing git using termux
+# Installing git using termux
 Once termux has been installed, go to the `library`. Termux should appear in the `unknown source` category. You can open it from there.
 
 
@@ -22,7 +22,7 @@ apt update && apt upgrade
 apt install git openssh
 ```
 
-#Sign in to github
+# Sign in to github
 
 Now that we have a more traditional terminal, github can be used. We can generate an ssh key : 
 ```
@@ -31,5 +31,5 @@ ssh-keygen -t rsa -C "YOUR_EMAIL_ADDRESS"
 And adding it to our github account.
 
 
-#Accessing the project in Godot
+# Accessing the project in Godot
 The easiest way to make a cloned project accessible in Godot is to clone it in the `document` folder (in termux do ```cd ../home/storage/document```)
