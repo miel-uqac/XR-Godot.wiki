@@ -10,6 +10,10 @@
 1. Answer the custom form
 
 # Forms
+## Information and Consent
+To fully inform and collect participants' consent about the study.
+[Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_FIC.docx)
+
 ## Standardized
 Three forms come from standardized tools, to be answered in the following order, right after completing the tutorials.
 
@@ -26,5 +30,5 @@ Measure the User Experience, containing 28 questions (around 5 minutes).
 [Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_AttrakDiff.docx)
 
 ## Custom
-A custom form to learn about their preference between the two versions and to collect qualitative (commentary on their choice and on the experiment), demographic (age, gender), and experience data (with game engines and spatial computing).
+A custom form to learn about their preference between the three conditions and to collect qualitative (commentary on their choice and on the experiment), demographic (age, gender), and experience data (with game engines and spatial computing).
 [Document (Word)](https://github.com/miel-uqac/XR-Godot/blob/ProtocolExp/questionnaires/XRGodotUX_Questionnaire_Personnalis%C3%A9.docx)
